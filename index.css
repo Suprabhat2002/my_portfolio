@@ -1,0 +1,476 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #0f172a, #020617);
+    color: #e5e7eb;
+    overflow-x: hidden;
+}
+
+/* ================= GLOBAL ================= */
+section {
+    padding: 5rem 8%;
+}
+
+h2 {
+    font-size: 2.4rem;
+    margin-bottom: 1rem;
+}
+
+h2 span {
+    color: #22d3ee;
+}
+
+p {
+    color: #9ca3af;
+    line-height: 1.7;
+    padding: 0 0 30px 0;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 8%;
+    position: sticky;
+    top: 0;
+    background: rgba(2, 6, 23, 0.7);
+    backdrop-filter: blur(10px);
+    z-index: 999;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #22d3ee;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #9ca3af;
+    position: relative;
+    transition: 0.3s;
+}
+
+.navbar a::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: #22d3ee;
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #22d3ee;
+}
+
+.navbar a:hover::after {
+    width: 100%;
+}
+
+/* ================= HERO ================= */
+.hero {
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 3rem;
+}
+
+.hero h4 {
+    color: #22d3ee;
+    margin-bottom: 0.5rem;
+}
+
+.hero h1 {
+    font-size: 3.4rem;
+}
+
+.hero h1 span {
+    color: #22d3ee;
+}
+
+.hero h3 {
+    font-weight: 400;
+    margin: 0.7rem 0 1.2rem;
+    color: #9ca3af;
+}
+
+.buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+/* BUTTONS */
+.btn-primary,
+.btn-outline {
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.35s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+    color: #022c22;
+}
+
+.btn-outline {
+    border: 1px solid #22d3ee;
+    color: #22d3ee;
+}
+
+.btn-primary:hover,
+.btn-outline:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(34, 211, 238, 0.45);
+}
+
+/* HERO IMAGE */
+.hero-img {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-img img {
+    width: 320px;
+    border-radius: 50%;
+    border: 4px solid #22d3ee;
+    z-index: 2;
+    transition: 0.6s;
+}
+
+.hero-img img:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.glow {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, #22d3ee55, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 4s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.7; }
+}
+
+/* ================= SERVICES ================= */
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.card {
+    background: rgba(17, 24, 39, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 16px;
+    text-align: center;
+    transition: 0.4s;
+    border: 1px solid transparent;
+}
+
+.card i {
+    font-size: 2rem;
+    color: #22d3ee;
+    margin-bottom: 1rem;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: #22d3ee;
+    box-shadow: 0 20px 40px rgba(34, 211, 238, 0.25);
+}
+
+/* ================= ABOUT ================= */
+.about-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+}
+
+.stat {
+    text-align: center;
+    transition: 0.3s;
+}
+
+.stat h3 {
+    font-size: 2.5rem;
+    color: #22d3ee;
+}
+
+.stat:hover {
+    transform: translateY(-6px);
+}
+
+/* ================= PROJECTS ================= */
+.project-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+}
+
+.project {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+.project img {
+    width: 100%;
+    transition: 0.6s;
+}
+
+.project::after {
+    content: "View Project →";
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 0.5s;
+    color: #22d3ee;
+    font-weight: 600;
+}
+
+.project:hover img {
+    transform: scale(1.15);
+}
+
+.project:hover::after {
+    opacity: 1;
+}
+
+/* ================= TOOLS ================= */
+.tool {
+    margin: 1.2rem 0;
+}
+
+.bar {
+    height: 6px;
+    background: #1f2937;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bar div {
+    height: 6px;
+    width: 90%;
+    background: linear-gradient(90deg, #22d3ee, #0ea5e9);
+    animation: load 2s ease;
+}
+
+@keyframes load {
+    from { width: 0; }
+}
+
+
+/* ================= FOOTER ================= */
+/* ================= ATTRACTIVE FOOTER ================= */
+.footer {
+    background: linear-gradient(180deg, #020617, #020617f5);
+    padding: 4rem 8% 1.5rem;
+    margin-top: 4rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+}
+
+/* FOOTER BOX */
+.footer-box h3 {
+    font-size: 1.8rem;
+}
+
+.footer-box h3 span {
+    color: #22d3ee;
+}
+
+.footer-box h4 {
+    margin-bottom: 1rem;
+    color: #22d3ee;
+}
+
+.footer-box p {
+    color: #9ca3af;
+    line-height: 1.6;
+}
+
+.footer-box ul {
+    list-style: none;
+}
+
+.footer-box ul li {
+    margin-bottom: 0.6rem;
+    color: #9ca3af;
+    transition: 0.3s;
+}
+
+.footer-box ul li a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer-box ul li:hover {
+    color: #22d3ee;
+    transform: translateX(6px);
+}
+
+/* SOCIAL ICONS */
+.footer-socials {
+    display: flex;
+    gap: 1rem;
+}
+
+.footer-socials a {
+    width: 40px;
+    height: 40px;
+    background: rgba(34, 211, 238, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #22d3ee;
+    transition: 0.4s;
+}
+
+.footer-socials a:hover {
+    background: #22d3ee;
+    color: #020617;
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(34, 211, 238, 0.4);
+}
+
+/* BOTTOM */
+.footer-bottom {
+    border-top: 1px solid #1f2937;
+    margin-top: 3rem;
+    padding-top: 1.2rem;
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1024px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width:420px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-socials {
+        justify-content: center;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE BREAKPOINTS
+===================================================== */
+
+/* 1440px */
+@media (max-width:1440px) {
+    h2 { font-size: 2.2rem; }
+}
+
+/* 1024px */
+@media (max-width:1024px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .about-stats {
+        gap: 2rem;
+    }
+}
+
+/* 768px */
+@media (max-width:768px) {
+    section {
+        padding: 4rem 6%;
+    }
+
+    .navbar ul {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .about-stats {
+        flex-direction: column;
+        gap: 2rem;
+    }
+}
+
+/* 420px */
+@media (max-width:420px) {
+    section {
+        padding: 3rem 5%;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-img img {
+        width: 240px;
+    }
+}
+
+/* 325px */
+@media (max-width:325px) {
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .btn-primary,
+    .btn-outline {
+        padding: 0.7rem 1.3rem;
+        font-size: 0.85rem;
+    }
+}
